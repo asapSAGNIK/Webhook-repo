@@ -4,7 +4,7 @@ A Flask-based webhook receiver that captures GitHub repository events (Push, Pul
 
 ---
 
-## 📋 Table of Contents
+##  Table of Contents
 
 - [Overview](#overview)
 - [Features](#features)
@@ -19,7 +19,7 @@ A Flask-based webhook receiver that captures GitHub repository events (Push, Pul
 
 ---
 
-## 🎯 Overview
+##  Overview
 
 This project is part of a Developer Assessment Task. It consists of two repositories:
 
@@ -35,7 +35,7 @@ This project is part of a Developer Assessment Task. It consists of two reposito
 
 ---
 
-## ✨ Features
+##  Features
 
 - **Real-time Event Tracking**: Automatically polls for new events every 15 seconds
 - **Multiple Event Types**: Supports PUSH, PULL_REQUEST, and MERGE events
@@ -45,7 +45,7 @@ This project is part of a Developer Assessment Task. It consists of two reposito
 
 ---
 
-## 🏗 Architecture
+##  Architecture
 
 ```
 ┌─────────────────┐        ┌──────────────────┐        ┌─────────────┐
@@ -67,7 +67,7 @@ This project is part of a Developer Assessment Task. It consists of two reposito
 
 ---
 
-## 📦 Prerequisites
+##  Prerequisites
 
 - **Python 3.8+**
 - **MongoDB** (local installation or MongoDB Atlas)
@@ -76,7 +76,7 @@ This project is part of a Developer Assessment Task. It consists of two reposito
 
 ---
 
-## 🚀 Installation
+##  Installation
 
 ### 1. Clone the Repository
 
@@ -115,7 +115,7 @@ cp .env.example .env
 
 ---
 
-## ⚙️ Configuration
+##  Configuration
 
 Edit the `.env` file with your settings:
 
@@ -142,7 +142,7 @@ MONGO_URI=mongodb+srv://username:password@cluster.mongodb.net/?retryWrites=true&
 
 ---
 
-## ▶️ Running the Application
+##  Running the Application
 
 ### Start the Flask Server
 
@@ -164,7 +164,7 @@ Note the HTTPS URL provided (e.g., `https://abc123.ngrok.io`) - you'll need this
 
 ---
 
-## 🔗 GitHub Webhook Setup
+##  GitHub Webhook Setup
 
 ### 1. Create action-repo on GitHub
 
@@ -192,7 +192,7 @@ Note the HTTPS URL provided (e.g., `https://abc123.ngrok.io`) - you'll need this
 
 ---
 
-## 📚 API Documentation
+##  API Documentation
 
 ### Endpoints
 
@@ -266,7 +266,7 @@ Serves the main UI page.
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 webhook-repo/
@@ -286,7 +286,7 @@ webhook-repo/
 
 ---
 
-## 📊 MongoDB Schema
+##  MongoDB Schema
 
 | Field | Type | Description |
 |-------|------|-------------|
@@ -300,7 +300,7 @@ webhook-repo/
 
 ---
 
-## 📝 Event Display Formats
+##  Event Display Formats
 
 | Action | Format |
 |--------|--------|
@@ -310,7 +310,7 @@ webhook-repo/
 
 ---
 
-## 🛠 Development
+##  Development
 
 ### Running in Debug Mode
 
@@ -337,12 +337,12 @@ curl -X POST http://localhost:5000/webhook \
 
 ---
 
-## 📄 License
+##  License
 
 This project is part of a Developer Assessment Task.
 
 ---
 
-## 👤 Author
+##  Author
 
 Developer Assessment - January 2026
