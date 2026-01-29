@@ -121,7 +121,32 @@ def parse_push_event(payload: dict) -> dict:
     
     # Get timestamp - use head_commit timestamp or current time
     head_commit = payload.get('head_commit', {})
-    timestamp = head_commit.get('timestamp', get_current_utc_timestamp())
+    raw_timestamp = head_commit.get('timestamp', None)
+    
+    # Debug: Print what we're receiving
+    print(f"Raw timestamp from GitHub: {raw_timestamp}")
+    
+    if raw_timestamp:
+        # GitHub sends timestamps with timezone offset like "2026-01-29T15:19:00+05:30"
+        # We need to convert this to UTC
+        try:
+            from datetime import timezone
+            # Parse the timestamp with timezone info
+            if '+' in raw_timestamp or raw_timestamp.endswith('Z'):
+                # Has timezone info - parse and convert to UTC
+                dt = datetime.fromisoformat(raw_timestamp.replace('Z', '+00:00'))
+                # Convert to UTC
+                dt_utc = dt.astimezone(timezone.utc)
+                timestamp = dt_utc.strftime('%Y-%m-%dT%H:%M:%SZ')
+            else:
+                # No timezone info - assume it's already UTC
+                timestamp = raw_timestamp
+            print(f"Converted to UTC: {timestamp}")
+        except Exception as e:
+            print(f"Error parsing timestamp: {e}")
+            timestamp = get_current_utc_timestamp()
+    else:
+        timestamp = get_current_utc_timestamp()
     
     return {
         'request_id': request_id,
