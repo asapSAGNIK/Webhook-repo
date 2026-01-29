@@ -90,7 +90,8 @@ def get_current_utc_timestamp() -> str:
     Returns:
         Current UTC timestamp as string
     """
-    return datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
+    from datetime import timezone
+    return datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
 def parse_push_event(payload: dict) -> dict:
